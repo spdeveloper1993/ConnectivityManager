@@ -417,9 +417,14 @@ public class MainForm : Form
             credMgr,
             new ToolStripSeparator(),
             Ig("Open with mstsc (external)", G.Open, () => { if (SelectedEntry is { } e) OpenExternal(e); })));
+        const string repo = "https://github.com/spdeveloper1993/ConnectivityManager";
         m.Items.Add(Top("Help",
+            It("Project on GitHub", () => OpenUrl(repo)),
+            It("Check for updates", () => OpenUrl(repo + "/releases/latest")),
+            new ToolStripSeparator(),
             It("About", () => MessageBox.Show(this,
-                "Connectivity Manager\nVersion 2.0\n\nMulti-server RDP + URL launcher.\n\nDeveloped by SP", "About"))));
+                "Connectivity Manager\nVersion 2.0\n\nMulti-server RDP + URL launcher.\n\nDeveloped by SP\n" +
+                "Vibe-coded with Claude Code (Anthropic).\n\n" + repo + "\nMIT License", "About"))));
         return m;
     }
 

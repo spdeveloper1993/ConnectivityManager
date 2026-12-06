@@ -1,4 +1,4 @@
-; Inno Setup script - built by build-installer.ps1
+﻿; Inno Setup script - built by build-installer.ps1
 #define AppName    "Connectivity Manager"
 #define AppVersion "2.0"
 #define AppExe     "ConnectivityManager.exe"
@@ -9,7 +9,10 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=SP
 AppCopyright=Developed by SP
-AppComments=Developed by SP
+AppComments=Developed by SP. Vibe-coded with Claude Code.
+AppPublisherURL=https://github.com/spdeveloper1993/ConnectivityManager
+AppSupportURL=https://github.com/spdeveloper1993/ConnectivityManager/issues
+AppUpdatesURL=https://github.com/spdeveloper1993/ConnectivityManager/releases
 VersionInfoCompany=SP
 VersionInfoDescription={#AppName} Setup - Developed by SP
 VersionInfoCopyright=Developed by SP
@@ -32,8 +35,8 @@ PrivilegesRequiredOverridesAllowed=dialog
 
 [Messages]
 ; "Developed by SP" on the setup wizard pages
-BeveledLabel=Developed by SP
-WelcomeLabel2=This will install [name/ver] on your computer.%n%nDeveloped by SP.%n%nIt is recommended that you close all other applications before continuing.
+BeveledLabel=Developed by SP  ·  Vibe-coded with Claude Code
+WelcomeLabel2=This will install [name/ver] on your computer.%n%nDeveloped by SP. Vibe-coded with Claude Code.%n%nIt is recommended that you close all other applications before continuing.
 FinishedHeadingLabel=Completing the [name] Setup Wizard%nDeveloped by SP
 
 [Tasks]
@@ -77,7 +80,7 @@ end;
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usPostUninstall then
-    if MsgBox('Also delete the saved server list and settings for this Windows user?',
+    if MsgBox('Also delete the saved server list, credentials and settings for this Windows user?',
               mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
       DelTree(ExpandConstant('{userappdata}\ConnectivityManager'), True, True, True);
 end;
