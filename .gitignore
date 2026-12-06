@@ -1,0 +1,16 @@
+# build output
+bin/
+obj/
+*.user
+.vs/
+
+# installer build output (Setup.exe is published as a GitHub Release asset)
+installer/publish/
+installer/Output/
+installer/*.zip
+installer/MicrosoftEdgeWebview2Setup.exe
+
+# never commit server lists or credentials
+*.xlsx
+*.dat
+*.rdp
