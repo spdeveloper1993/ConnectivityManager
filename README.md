@@ -2,6 +2,8 @@
 
 Multi-server RDP + URL launcher for Windows (.NET 8 WinForms): embedded Remote Desktop sessions and web pages in tabs, a site / group tree, tile overview, in-app server editing and a Credential Manager. Light and dark themes.
 
+> Vibe-coded with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant.
+
 ## Download
 Get `ConnectivityManager-Setup.exe` from the [latest release](https://github.com/spdeveloper1993/ConnectivityManager/releases/latest).
 
