@@ -4,6 +4,29 @@ Multi-server RDP + URL launcher for Windows (.NET 8 WinForms): embedded Remote D
 
 > Vibe-coded with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant.
 
+## Screenshots
+*(Demo data - all sites, servers and addresses are fictional.)*
+
+**Site overview** - tree of groups and sites, one card per server or web page, connect / copy buttons on every card.
+
+![Site overview, light theme](docs/screenshots/main-light.png)
+
+**Dark theme**
+
+![Site overview, dark theme](docs/screenshots/main-dark.png)
+
+**Add a server** to an existing or new group / site, and pick a saved credential.
+
+![Add server dialog](docs/screenshots/add-server.png)
+
+**Credential Manager** - save a sign-in once and reuse it across servers.
+
+![Credential Manager](docs/screenshots/credential-manager.png)
+
+**Assign a credential** to many servers at once.
+
+![Assign credential to servers](docs/screenshots/assign-credential.png)
+
 ## Download
 Get `ConnectivityManager-Setup.exe` from the [latest release](https://github.com/spdeveloper1993/ConnectivityManager/releases/latest).
 
