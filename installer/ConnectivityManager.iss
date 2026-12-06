@@ -9,7 +9,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=SP
 AppCopyright=Developed by SP
-AppComments=Developed by SP. Vibe-coded with Claude Code.
+AppComments=Developed by SP
 AppPublisherURL=https://github.com/spdeveloper1993/ConnectivityManager
 AppSupportURL=https://github.com/spdeveloper1993/ConnectivityManager/issues
 AppUpdatesURL=https://github.com/spdeveloper1993/ConnectivityManager/releases
@@ -35,8 +35,8 @@ PrivilegesRequiredOverridesAllowed=dialog
 
 [Messages]
 ; "Developed by SP" on the setup wizard pages
-BeveledLabel=Developed by SP  ·  Vibe-coded with Claude Code
-WelcomeLabel2=This will install [name/ver] on your computer.%n%nDeveloped by SP. Vibe-coded with Claude Code.%n%nIt is recommended that you close all other applications before continuing.
+BeveledLabel=Developed by SP
+WelcomeLabel2=This will install [name/ver] on your computer.%n%nDeveloped by SP.%n%nIt is recommended that you close all other applications before continuing.
 FinishedHeadingLabel=Completing the [name] Setup Wizard%nDeveloped by SP
 
 [Tasks]
