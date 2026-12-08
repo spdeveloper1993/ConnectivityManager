@@ -423,7 +423,7 @@ public class MainForm : Form
             It("Check for updates", () => OpenUrl(repo + "/releases/latest")),
             new ToolStripSeparator(),
             It("About", () => MessageBox.Show(this,
-                "Connectivity Manager\nVersion 2.0\n\nMulti-server RDP + URL launcher.\n\nDeveloped by SP\n\n" + repo + "\nMIT License", "About"))));
+                $"Connectivity Manager\nVersion {typeof(MainForm).Assembly.GetName().Version!.ToString(3)}\n\nMulti-server RDP + URL launcher.\n\nDeveloped by SP\n\n" + repo + "\nMIT License", "About"))));
         return m;
     }
 

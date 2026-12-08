@@ -22,7 +22,32 @@ public class SessionTabs : Control
         Height = LogicalToDeviceUnits(40);
     }
 
-    public void SetItems(List<Item> items) { _items = items; _hot = -1; Invalidate(); }
+    public void SetItems(List<Item> items)
+    {
+        _items = items ?? new();
+        _hot = -1; _hotClose = false;
+        RelayoutNow();          // hit-testing must match the new tabs before the next paint
+        Invalidate();
+    }
+
+    /// <summary>Recomputes tab rectangles immediately (not only in OnPaint), so mouse handling never sees stale tabs.</summary>
+    void RelayoutNow()
+    {
+        if (!IsHandleCreated) { _rects.Clear(); return; }
+        using var g = CreateGraphics();
+        using var f = new Font("Segoe UI", 9f);
+        LayoutTabs(g, f);
+    }
+
+    protected override void OnResize(EventArgs e) { base.OnResize(e); RelayoutNow(); }
+
+    /// <summary>Index of the tab under the point, or -1. Safe even if tabs changed since the last layout.</summary>
+    int HitTab(Point p)
+    {
+        int n = Math.Min(_rects.Count, _items.Count);
+        for (int i = 0; i < n; i++) if (_rects[i].tab.Contains(p)) return i;
+        return -1;
+    }
 
     int S(int v) => LogicalToDeviceUnits(v);
 
@@ -63,7 +88,7 @@ public class SessionTabs : Control
         using (var line = new Pen(Theme.Border))
             g.DrawLine(line, 0, Height - 1, Width, Height - 1);
 
-        for (int i = 0; i < _items.Count; i++)
+        for (int i = 0; i < Math.Min(_items.Count, _rects.Count); i++)
         {
             var it = _items[i];
             var (tab, close) = _rects[i];
@@ -124,7 +149,7 @@ public class SessionTabs : Control
 
     protected override void OnMouseMove(MouseEventArgs e)
     {
-        int hot = _rects.FindIndex(r => r.tab.Contains(e.Location));
+        int hot = HitTab(e.Location);
         bool hc = hot >= 0 && _rects[hot].close.Contains(e.Location);
         if (hot != _hot || hc != _hotClose)
         {
@@ -139,14 +164,15 @@ public class SessionTabs : Control
 
     protected override void OnMouseUp(MouseEventArgs e)
     {
-        int i = _rects.FindIndex(r => r.tab.Contains(e.Location));
-        if (i >= 0 && i < _items.Count)
+        int i = HitTab(e.Location);
+        if (i >= 0)
         {
             var it = _items[i];
+            bool onClose = it.Closable && _rects[i].close.Contains(e.Location);
             if (e.Button == MouseButtons.Middle && it.Closable) it.Close?.Invoke();
             else if (e.Button == MouseButtons.Left)
             {
-                if (it.Closable && _rects[i].close.Contains(e.Location)) it.Close?.Invoke();
+                if (onClose) it.Close?.Invoke();
                 else it.Click?.Invoke();
             }
         }

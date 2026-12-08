@@ -1,6 +1,6 @@
 ﻿; Inno Setup script - built by build-installer.ps1
 #define AppName    "Connectivity Manager"
-#define AppVersion "2.0"
+#define AppVersion "2.0.1"
 #define AppExe     "ConnectivityManager.exe"
 
 [Setup]
